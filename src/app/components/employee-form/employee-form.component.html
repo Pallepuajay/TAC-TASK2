@@ -1,0 +1,64 @@
+<div class="form-container">
+    <div class="header-actions">
+        <h2>{{ isEditMode ? 'Edit Employee' : 'Add New Employee' }}</h2>
+        <a routerLink="/employees" class="btn btn-secondary">Back to List</a>
+    </div>
+
+    <div class="card form-card">
+        <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" formControlName="name" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f['name'].errors }">
+                <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+                    <div *ngIf="f['name'].errors['required']">Name is required</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" formControlName="email" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f['email'].errors }">
+                <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                    <div *ngIf="f['email'].errors['required']">Email is required</div>
+                    <div *ngIf="f['email'].errors['email']">Email must be a valid email address</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col">
+                    <label for="department">Department *</label>
+                    <select id="department" formControlName="department" class="form-control"
+                        [ngClass]="{ 'is-invalid': submitted && f['department'].errors }">
+                        <option value="" disabled>Select Department</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="HR">Human Resources</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Operations">Operations</option>
+                    </select>
+                    <div *ngIf="submitted && f['department'].errors" class="invalid-feedback">
+                        <div *ngIf="f['department'].errors['required']">Department is required</div>
+                    </div>
+                </div>
+
+                <div class="form-group col">
+                    <label for="salary">Salary *</label>
+                    <input type="number" id="salary" formControlName="salary" class="form-control"
+                        [ngClass]="{ 'is-invalid': submitted && f['salary'].errors }">
+                    <div *ngIf="submitted && f['salary'].errors" class="invalid-feedback">
+                        <div *ngIf="f['salary'].errors['required']">Salary is required</div>
+                        <div *ngIf="f['salary'].errors['min']">Salary must be greater than 0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{ isEditMode ? 'Update' : 'Save' }} Employee</button>
+            </div>
+
+        </form>
+    </div>
+</div>

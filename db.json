@@ -1,0 +1,39 @@
+{
+  "employees": [
+    {
+      "id": "1",
+      "name": "Alice Smith",
+      "department": "Engineering",
+      "email": "alice@example.com",
+      "salary": 85000
+    },
+    {
+      "id": "2",
+      "name": "Bob Jones",
+      "department": "HR",
+      "email": "bob@example.com",
+      "salary": 65000
+    },
+    {
+      "id": "3",
+      "name": "Charlie Brown",
+      "department": "Engineering",
+      "email": "charlie@example.com",
+      "salary": 90000
+    },
+    {
+      "id": "4",
+      "name": "Diana Prince",
+      "department": "Marketing",
+      "email": "diana@example.com",
+      "salary": 72000
+    },
+    {
+      "id": "5",
+      "name": "Evan Wright",
+      "department": "Sales",
+      "email": "evan@example.com",
+      "salary": 68000
+    }
+  ]
+}

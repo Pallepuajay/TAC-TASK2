@@ -1,0 +1,61 @@
+<div class="list-container">
+    <div class="header-actions">
+        <h2>Employee Directory</h2>
+        <a routerLink="/employees/new" class="btn btn-primary">+ Add Employee</a>
+    </div>
+
+    <div class="filter-section card">
+        <div class="filter-group">
+            <input type="text" [(ngModel)]="searchText" placeholder="Search employees..." class="form-control">
+        </div>
+        <div class="filter-group">
+            <select [(ngModel)]="filterBy" class="form-control">
+                <option value="name">Search by Name</option>
+                <option value="department">Search by Department</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-card card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let employee of employees | filter:searchText:filterBy">
+                    <td>
+                        <div class="user-info">
+                            <div class="avatar">{{ employee.name.charAt(0) }}</div>
+                            <span class="user-name">{{ employee.name }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <app-badge [text]="employee.department"
+                            [type]="getDepartmentBadgeType(employee.department)"></app-badge>
+                    </td>
+                    <td>{{ employee.email }}</td>
+                    <td>{{ employee.salary | currency }}</td>
+                    <td class="actions">
+                        <a [routerLink]="['/employees', employee.id]" class="btn-icon btn-view" title="View"><i
+                                class="icon-eye">👁</i></a>
+                        <a [routerLink]="['/employees/edit', employee.id]" class="btn-icon btn-edit" title="Edit"><i
+                                class="icon-edit">✎</i></a>
+                        <button (click)="deleteEmployee(employee.id)" class="btn-icon btn-delete" title="Delete"><i
+                                class="icon-trash">🗑</i></button>
+                    </td>
+                </tr>
+                <tr *ngIf="(employees | filter:searchText:filterBy).length === 0">
+                    <td colspan="5" class="empty-state">
+                        No employees found matching your search.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

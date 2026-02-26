@@ -1,0 +1,56 @@
+<div class="content-container">
+    <div class="header-actions">
+        <h2>Employee Profile</h2>
+        <a routerLink="/employees" class="btn btn-secondary">Back to List</a>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading profile...</p>
+    </div>
+
+    <div *ngIf="error" class="error-state card">
+        <p>{{ error }}</p>
+        <a routerLink="/employees" class="btn btn-primary">Return to Directory</a>
+    </div>
+
+    <div *ngIf="!loading && employee" class="profile-card card">
+        <div class="profile-header">
+            <div class="avatar-large">{{ employee.name.charAt(0) }}</div>
+            <div class="profile-title">
+                <h3>{{ employee.name }}</h3>
+                <app-badge [text]="employee.department"
+                    [type]="getDepartmentBadgeType(employee.department)"></app-badge>
+            </div>
+        </div>
+
+        <div class="profile-body">
+            <div class="info-group">
+                <div class="info-label">Employee ID</div>
+                <div class="info-value">#{{ employee.id }}</div>
+            </div>
+
+            <div class="info-group">
+                <div class="info-label">Email Address</div>
+                <div class="info-value">
+                    <a [href]="'mailto:' + employee.email">{{ employee.email }}</a>
+                </div>
+            </div>
+
+            <div class="info-group">
+                <div class="info-label">Department</div>
+                <div class="info-value">{{ employee.department }}</div>
+            </div>
+
+            <div class="info-group">
+                <div class="info-label">Annual Salary</div>
+                <div class="info-value salary">{{ employee.salary | currency }}</div>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a [routerLink]="['/employees/edit', employee.id]" class="btn btn-primary">Edit Profile</a>
+            <button (click)="deleteEmployee()" class="btn btn-danger">Delete Employee</button>
+        </div>
+    </div>
+</div>
